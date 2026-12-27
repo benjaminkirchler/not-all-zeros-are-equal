@@ -1,0 +1,28 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Data: only the original Zenodo archive is tracked
+data/raw/echoes_international_survey/extracted/
+data/processed/
+
+# Output
+output/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Literature (copyright; keep local)
+literature/
+
+# Local only
+.claude/
+tools/
+*.docx
+/Online Appendix*.pdf
+_to_delete/
+Rplots.pdf
+~$*
+/paper/figures/Figure3-A.png

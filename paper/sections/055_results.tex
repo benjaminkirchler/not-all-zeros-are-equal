@@ -1,0 +1,105 @@
+\section{Results}
+
+First, we examine whether respondents were more likely to oppose the tax proposal than the fare proposal when neither payment increased. Then, we compare each respondent's two votes and examine whether the difference depended on the order of presentation. Lastly, we examine how opposition varies with travel frequency and the proposed payment amounts.
+
+\subsection{Opposition to tax and fare financing at zero additional cost}
+
+When both investments involved no additional costs, most respondents supported the replacement of the public transport fleet. Among the 1,475 respondents who first considered the tax proposal, 187 (12.7\%) voted against the investment, compared to 139 (8.9\%) of the 1,564 respondents who first considered the fare proposal. Thus, opposition was 3.8 percentage points, or approximately 43\%, higher under tax funding. A similar pattern emerged with the second proposal. Around 15.1\% voted against the tax, and 10.7\% voted against the fare proposal (Figure~\ref{fig:zero-votes}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.88\linewidth]{figures/02-ballots.png}
+\captionof{figure}{Opposition to the investment at zero additional cost}
+\label{fig:zero-votes}
+\notes{Within each ballot position the two bars represent different respondents. Error bars show 95\% confidence intervals. Brackets indicate differences in rejection rates within each ballot position, assessed with two-sided tests of proportions with Holm correction across the two comparisons ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}
+\end{minipage}
+\end{center}
+
+To assess the robustness of the initial comparison and consider the impact of presentation order, we developed linear probability models to predict the probability of a vote against the investment. We report two-sided tests and 95\% confidence intervals.
+
+On the first ballot (Table~\ref{tab:ols-zero}, column~1), respondents who considered the tax proposal were 3.8 percentage points more likely to oppose the investment than those who considered the fare proposal. The 95\% confidence interval for this difference was [1.6, 6.0], and the p-value was less than .001. Including country fixed effects and demographic controls reduced this estimate marginally to 3.5 percentage points (column~2).
+
+Table~A1 compares respondents assigned to the two presentation orders based on their baseline characteristics.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Linear probability models of opposition to the investment at zero additional cost}
+\label{tab:ols-zero}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{First ballot} & \multicolumn{2}{c}{Both ballots}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& (1) & (2) & (3) & (4)\\
+\midrule
+Tax proposal & 0.038$^{***}$ & 0.035$^{**}$ & 0.041$^{***}$ & 0.038$^{***}$\\
+& (0.011) & (0.011) & (0.006) & (0.011)\\
+Second ballot &  &  & 0.021$^{***}$ & 0.018\\
+&  &  & (0.006) & (0.011)\\
+Tax proposal $\times$ second ballot &  &  &  & 0.006\\
+&  &  &  & (0.021)\\
+Constant & 0.089$^{***}$ & 0.152$^{***}$ & 0.087$^{***}$ & 0.089$^{***}$\\
+& (0.007) & (0.042) & (0.006) & (0.007)\\
+\midrule
+Country indicators & No & Yes & No & No\\
+Demographic controls & No & Yes & No & No\\
+Observations & 3,039 & 3,039 & 6,078 & 6,078\\
+Respondents & 3,039 & 3,039 & 3,039 & 3,039\\
+$R^2$ & 0.004 & 0.052 & 0.005 & 0.005\\
+\bottomrule
+\end{tabular*}
+
+\notes{The outcome equals 1 for a vote against the investment and 0 otherwise. The fare proposal is the reference category. Demographic controls include age, gender, education and locality. Standard errors in parentheses are heteroskedasticity-robust in columns~1 and~2 and clustered by respondent in columns~3 and~4. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$.}
+\end{minipage}
+\end{center}
+
+Including both ballots yielded a similar estimate. Respondents were 4.1 percentage points more likely to oppose the tax proposal than the fare proposal and 2.1 percentage points more likely to oppose the investment on the second ballot than on the first (column~3). The interaction between the tax proposal and the second-ballot indicator was not statistically significant (column~4, $p=.776$).
+
+\subsection{Within-participant comparisons}
+
+Next, we examined how often the respondents voted differently on the two proposals when both were zero. As Table~\ref{tab:paired-zero} shows, 2,534 respondents (83.4\%) supported both proposals and 215 (7.1\%) opposed both. The remaining 290 respondents (9.5\%) supported one proposal but opposed the other.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Voting patterns at zero additional cost}
+\label{tab:paired-zero}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+First proposal & Accept both & Reject tax only & Reject fare only & Reject both & Total\\
+\midrule
+Fare & 1,299 & 126 & 29 & 110 & 1,564\\
+Tax & 1,235 & 82 & 53 & 105 & 1,475\\
+\midrule
+Total & 2,534 & 208 & 82 & 215 & 3,039\\
+Share (\%) & 83.4 & 6.8 & 2.7 & 7.1 & 100.0\\
+\bottomrule
+\end{tabular*}
+\notes{Each respondent appears once. Respondents who rejected only the tax voted in favour of the fare proposal, and conversely for those who rejected only the fare.}
+\end{minipage}
+\end{center}
+
+Of the 423 respondents who opposed the tax proposal, 208 (49.2\%) supported the investment under the fare proposal. Conversely, 82 of the 297 respondents (27.6\%) who opposed the fare proposal supported the investment under the tax proposal. Rejecting only the tax was thus 2.54 times as common as rejecting only the fare (208 vs.\ 82, continuity-corrected McNemar's test, $\chi^2(1)=53.88$, $p<.001$).
+
+Respondents were generally more likely to reject the second proposal (Table~\ref{tab:ols-zero}, column~3). This may partly explain why, among those who considered the tax proposal second, 126 rejected only the tax and 29 only the fare (a difference of 6.2 percentage points, $p<.001$). Among those who considered the tax proposal first, the difference was smaller but remained statistically significant (82 vs.\ 53, a difference of 2.0 percentage points, $p=.016$). Both p-values are based on exact two-sided McNemar tests.
+
+\subsection{The role of travel frequency}
+
+The more often passengers use public transport, the more a given per-trip fare increase costs them each month. By contrast, a monthly tax increase costs everyone the same amount, regardless of how often they travel. If personal expenditure influences voting, differences between travel groups in their relative support for tax and fare financing should narrow when neither payment increases.
+
+For this analysis, we included respondents with access to local public transport for whom the proposed tax and fare increases occupied the same rank in their country's respective payment schedules. This left 2,997 respondents at zero and 13,803 at positive payment levels (Table~A2). Figure~\ref{fig:travel-gap} shows the unadjusted difference in rejection rates between the tax and fare proposals by travel frequency and payment level.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/Figure3-A.pdf}
+\captionof{figure}{Opposition to tax and fare financing by payment level and travel frequency}
+\label{fig:travel-gap}
+\notes{Points show the tax rejection rate minus the fare rejection rate. Error bars show pointwise 95\% confidence intervals based on paired votes. Shading marks zero increases. Table~A2 in Appendix~A reports the number of respondents at each payment level.}
+\end{minipage}
+\end{center}
+
+Figure~\ref{fig:travel-gap} shows that frequent passengers were more likely to oppose the fare than the tax at each of the five positive payment levels. The difference increased from 2.2 percentage points at the lowest level to 20.7 percentage points at the highest level. When the five levels were pooled, the difference was 13.6 percentage points (95\% CI [11.8, 15.5], $p<.001$). Respondents who rarely used public transportation were only more likely to oppose the fare than the tax at the two highest payment levels. At the three lowest levels, they were between 8.7 and 12.4 percentage points more likely to oppose the tax than the fare. At zero, all three groups were more likely to oppose the tax than the fare. The unadjusted differences were 4.7 percentage points among rare users, 4.4 percentage points among occasional users, and 2.8 percentage points among frequent passengers. Among frequent passengers, for whom the pattern reversed at zero, the difference remained at 2.8 percentage points after adjusting for ballot position (95\% CI [0.7, 4.9], $p=.008$).
+
+To test whether the difference between travel groups narrowed at zero, we compared zero with the lowest positive payment level (\euro{}0.25 per trip and \euro{}2 per month in euro-area countries). We estimated a linear probability model with a three-way interaction between financing arrangement, travel frequency and payment level, allowing the effect of ballot position to vary by payment level.
+
+At the lowest positive level, the estimated tax--fare difference in rejection rates was 14.4 percentage points smaller among frequent passengers than among rare users. At zero, the groups differed by just 1.8 percentage points. The gap between the groups was thus 12.6 percentage points narrower at zero (95\% CI [7.3, 17.8], $p<.001$).

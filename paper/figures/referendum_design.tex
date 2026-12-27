@@ -1,0 +1,100 @@
+% Figure 1: design of the referendum experiment (two-column vertical flow).
+% Colours: fare #046C9A, tax #D69C4E.
+% Libraries needed: calc, positioning, arrows.meta.
+\begingroup
+\setstretch{1}%
+\definecolor{ffFare}{HTML}{046C9A}\definecolor{ffTax}{HTML}{D69C4E}%
+\colorlet{ffFareTxt}{ffFare!85!black}\colorlet{ffTaxTxt}{ffTax!65!black}%
+\definecolor{ffGrey}{HTML}{F2F2F2}\definecolor{ffLine}{HTML}{555555}%
+\newcommand{\ffsq}[1]{\textcolor{#1}{\rule{1.7mm}{1.7mm}}\,}%
+\ifdefined\ffW\else \newlength\ffW \fi
+\ifdefined\ffC\else \newlength\ffC \fi
+\setlength\ffW{\dimexpr\linewidth-1.2pt\relax}%
+\setlength\ffC{\dimexpr.46\ffW\relax}%   each column (gap = 0.08\ffW)
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize, align=left, inner sep=2.2mm},
+  grey/.style={draw=ffLine, fill=ffGrey, line width=.6pt},
+  tax/.style={draw=ffTax, fill=ffTax!16, line width=1pt},
+  fare/.style={draw=ffFare, fill=ffFare!10, line width=1pt},
+  vone/.style={text width=\dimexpr\ffC-4.4mm\relax, minimum height=28mm},
+  vtwo/.style={text width=\dimexpr\ffC-4.4mm\relax, minimum height=11mm, align=center},
+  arr/.style={-{Latex[length=1.9mm]}, line width=.8pt, draw=ffLine},
+  prob/.style={fill=white, inner xsep=1.6mm, inner ysep=.5mm, font=\scriptsize},
+  badge/.style={circle, draw=ffLine, fill=white, minimum size=3.8mm,
+    inner sep=0pt, font=\scriptsize\bfseries, align=center},
+  lab/.style={font=\scriptsize, inner sep=0pt, text=black}]
+
+  % 1. Scenario box (verbatim questionnaire text only)
+  \node[grey, anchor=north, text width=\dimexpr\ffW-4.4mm\relax, font=\footnotesize]
+    (S0) at (0,0) {%
+    \textbf{Common:}
+    Imagine that the current fleet of public transportation vehicles in your area will be upgraded to be more environmentally friendly.\\[1.5ex]
+    The new vehicles will decrease air pollution within your area and will lower the carbon emissions from the public transportation sector. However, the new vehicles will be more costly to run.\\[1.5ex]
+    Therefore, local politicians ask all residents in the area in a referendum whether this change to environmentally friendly vehicles shall take place.};
+
+  % 2. Vote 1 boxes (two symmetric columns)
+  \node[tax, vone, anchor=north west] (v1T) at ($(S0.south west)+(0,-12mm)$) {%
+    {\footnotesize\textbf{\ffsq{ffTax}\textcolor{ffTaxTxt}{Vote 1: Tax}}}\\[.6ex]
+    ``How would you vote on the referendum if you would be required to pay [amount] more \emph{per month in taxes}? You would have to pay this fee \emph{even if you never use} public transport.''
+    \par\vspace{1.2ex}
+    {\centering\setlength{\fboxsep}{2.2pt}%
+      \fcolorbox{ffTaxTxt}{white}{\textbf{YES}}\enspace
+      \fcolorbox{ffTaxTxt}{white}{\textbf{NO}}\par}};
+
+  \node[fare, vone, anchor=north east] (v1F) at ($(S0.south east)+(0,-12mm)$) {%
+    {\footnotesize\textbf{\ffsq{ffFare}\textcolor{ffFareTxt}{Vote 1: Fare}}}\\[.6ex]
+    ``Imagine you would be required to pay [amount] more \emph{for every trip} with public transit you take, \emph{no matter what kind of ticket} you usually buy. How would you vote in the referendum?''
+    \par\vspace{1.2ex}
+    {\centering\setlength{\fboxsep}{2.2pt}%
+      \fcolorbox{ffFareTxt}{white}{\textbf{YES}}\enspace
+      \fcolorbox{ffFareTxt}{white}{\textbf{NO}}\par}};
+
+  % Split branch from scenario box with rounded corners + p = 0.5 labels
+  \coordinate (fork) at ($(S0.south)+(0,-4.5mm)$);
+  \draw[arr, rounded corners=2.2mm] (S0.south) -- (fork) -| (v1T.north);
+  \draw[arr, rounded corners=2.2mm] (S0.south) -- (fork) -| (v1F.north);
+  \node[prob] at ($(fork)!.5!(fork -| v1T.north)$) {$p = 0.5$};
+  \node[prob] at ($(fork)!.5!(fork -| v1F.north)$) {$p = 0.5$};
+
+  % 3. Vote 2 boxes (aligned across both columns, compact, no repeated text)
+  \path let \p1=(v1T.south), \p2=(v1F.south) in
+    coordinate (v2y) at (0,{min(\y1,\y2)-10mm});
+  \node[fare, vtwo, anchor=north] (v2T) at (v1T.south |- v2y) {%
+    {\footnotesize\textbf{\ffsq{ffFare}\textcolor{ffFareTxt}{Vote 2: Fare}}}};
+  \node[tax, vtwo, anchor=north] (v2F) at (v1F.south |- v2y) {%
+    {\footnotesize\textbf{\ffsq{ffTax}\textcolor{ffTaxTxt}{Vote 2: Tax}}}};
+
+  % Arrows + comparison badges (a) between persons, (b) within persons
+  \node[badge] (ba) at ($(v1T.east)!.5!(v1F.west)$) {a};
+  \draw[arr] (ba.west) -- (v1T.east);
+  \draw[arr] (ba.east) -- (v1F.west);
+
+  \draw[arr] (v1T.south) -- (v2T.north);
+  \draw[arr] (v1F.south) -- (v2F.north);
+  \node[badge] at ($(v1T.south)!.5!(v2T.north)$) {b};
+  \node[badge] at ($(v1F.south)!.5!(v2F.north)$) {b};
+
+  % Branch sample sizes under each column
+  \node[lab, anchor=north] (nT) at ($(v2T.south)+(0,-1.8mm)$) {%
+    \textbf{Tax first:} $n = 9{,}068$ (Pair 0: $1{,}475$)};
+  \node[lab, anchor=north] (nF) at ($(v2F.south)+(0,-1.8mm)$) {%
+    \textbf{Fare first:} $n = 8{,}969$ (Pair 0: $1{,}564$)};
+
+  % 4. Bid-pair table + compact legend (full width)
+  \node[grey, anchor=north, text width=\dimexpr\ffW-4.4mm\relax]
+    (B) at ($(S0.south |- nT.south)+(0,-4.5mm)$) {%
+    \textbf{Bid pairs}\enspace One pair drawn randomly per participant; [amount] in national currency.
+    \par\vspace{1ex}
+    {\centering\footnotesize\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.15}%
+    \begin{tabular}{@{}l*{6}{c}@{}}\hline
+      Pair & \textbf{0} & 1 & 2 & 3 & 4 & 5\\ \hline
+      \ffsq{ffTax}Tax/month & \textbf{0} & 2 & 4 & 6 & 15 & 20\\
+      \ffsq{ffFare}Fare/trip & \textbf{0} & .25 & .50 & 1 & 3.5 & 5\\ \hline
+    \end{tabular}\par}
+
+
+    
+};
+\end{tikzpicture}%
+\endgroup

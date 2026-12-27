@@ -1,0 +1,38 @@
+\makeatletter\def\input@path{{./}{paper/}}\makeatother
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\input{preamble}
+\input{macros}
+\input{titlepage}
+\hypersetup{hidelinks,pdftitle={Not all zeros are equal: Tax aversion at zero additional cost},pdfauthor={}}
+\captionsetup{hypcap=false,labelfont=bf,labelsep=period}
+\newcommand{\notes}[1]{\par\smallskip\begin{minipage}{.98\linewidth}\small #1\end{minipage}}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent\input{sections/01_abstract}
+\end{abstract}
+\begingroup\small
+\noindent\textbf{Keywords}\quad Tax aversion; Tax behaviour; Decision making; Voting\par
+\noindent\textbf{JEL}\quad D72, D91, H20\par
+\endgroup
+\clearpage
+
+% Leave a blank line between paragraphs, or end a paragraph with \par.
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip plus 1pt minus 1pt}
+\input{sections/02_introduction}
+\input{sections/04_data}
+\input{sections/055_results}
+\input{sections/06_conclusion}\par
+\endgroup
+
+\clearpage
+{\singlespacing\printbibliography}
+
+% The appendices are in the separate file online_appendix.tex.
+
+\end{document}
