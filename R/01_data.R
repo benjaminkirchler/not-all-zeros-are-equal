@@ -32,8 +32,9 @@ dim(df_raw)
 
 # ---- Step 2: select and rename the variables --------------------------------
 # Careful with the two votes: Q21a_1 is the vote on the FARE per trip and Q21b_2
-# the vote on the monthly TAX. The archived codebook names them the other way
-# round. The question texts stored in the SPSS file show which is which:
+# the vote on the monthly TAX. The variable names in the archived codebook are the
+# wrong way round ("monthly_vote" for Q21a, "pertrip_vote" for Q21b). The question
+# texts in the codebook, the questionnaire and the SPSS file show which is which:
 attr(df_raw$Q21b_2, "label")   # "... per month in taxes ..."
 
 df <- df_raw %>%
@@ -105,8 +106,17 @@ df <- df %>%
          tax_rank  = dense_rank(tax_bid) - 1L) %>%
   ungroup()
 
-# Fare and tax rank are the same for most respondents, but not for all of them.
-# The analysis by travel frequency only uses respondents with equal ranks.
+# In every country there are exactly six pairs of amounts, so fare and tax were
+# drawn together. We check this first.
+pairs_per_country <- df %>% distinct(country, fare_bid, tax_bid) %>% count(country)
+stopifnot(nrow(pairs_per_country) == 31, all(pairs_per_country$n == 6))
+
+# The two ranks still differ for 989 respondents, all of them in Poland, Romania
+# and Sweden. There, one amount belongs to two pairs (fare 2 in Poland and Romania,
+# tax 20 in Sweden), which shifts the ranks of the pairs above it. The analysis by
+# travel frequency only uses respondents with equal ranks.
+unequal_ranks <- df %>% filter(fare_rank != tax_rank) %>% count(country)
+stopifnot(sum(unequal_ranks$n) == 989, nrow(unequal_ranks) == 3)
 table(fare = df$fare_rank, tax = df$tax_rank)
 
 # ---- Step 7: travel frequency -----------------------------------------------
@@ -124,6 +134,10 @@ stopifnot(sum(df$zero_arm) == 3039)                          # sample of the mai
 stopifnot(sum(!df$zero_arm) == 14998)                        # positive amounts
 stopifnot(sum(is.na(df$use)) == 273)                         # no local public transport
 stopifnot(sum(df$fare_rank == df$tax_rank & !df$zero_arm) == 14009)
+# Not in the travel-frequency analysis: 273 without local public transport and 964
+# others with unequal ranks. This leaves 16,800 respondents.
+stopifnot(sum(!is.na(df$use) & df$fare_rank != df$tax_rank) == 964)
+stopifnot(sum(!is.na(df$use) & df$fare_rank == df$tax_rank) == 16800)
 
 # ---- Step 9: save -----------------------------------------------------------
 df <- df %>%

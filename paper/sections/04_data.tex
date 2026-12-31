@@ -2,7 +2,7 @@
 
 \subsection{Participants}
 
-Between September 2018 and January 2019, Ipsos conducted an online survey on energy-related decisions, attitudes and behaviour as part of the ECHOES project \citep{nilsenDataCollection2019}. The sample comprised 18,037 adults from 31 European countries. Participants were recruited from national online panels using country-specific quotas for age, gender and income and were offered EUR~5 in addition to the usual panel incentive \citep{ponsseresKnowledgeConsolidation2019}. The survey was conducted under the ethics commission oversight of the ECHOES project \citep{reichlClimateActions2021}. The survey included several modules. We use the hypothetical referendum on cleaner public transport. \citet{yaoTransitUpgrades2026} analysed this referendum as a vote on a monthly tax increase to estimate willingness to pay across 31 European countries. They treated votes against the investment at a proposed increase of zero as protest responses and excluded them from the estimation. These votes are central to our analysis. We compare opposition to the tax and fare proposals, focusing on participants for whom neither payment increased. The complete questionnaire and data are publicly available at \url{https://doi.org/10.5281/zenodo.3524917} \citep{reichlEchoesSurvey2019}. The code to reproduce all tables, figures and estimates is available at \url{https://github.com/benjaminkirchler/not-all-zeros-are-equal}. Appendix~A.2 reports sample characteristics and the distribution of proposed payment increases. Appendix~B reproduces the English version of the questionnaire.
+Between September 2018 and January 2019, Ipsos conducted an online survey on energy-related decisions, attitudes and behaviour as part of the ECHOES project \citep{nilsenDataCollection2019}. We included all 18,037 adult respondents from 31 European countries. This secondary analysis was exploratory and was not preregistered. Participants were recruited from national online panels using country-specific quotas for age, gender and income and were offered EUR~5 in addition to the usual panel incentive \citep{ponsseresKnowledgeConsolidation2019}. The survey was conducted under the ethical oversight of the ECHOES project \citep{reichlClimateActions2021}. The survey included several modules. We use the hypothetical referendum on cleaner public transport. \citet{yaoTransitUpgrades2026} analysed this referendum as a vote on a monthly tax increase to estimate willingness to pay across 31 European countries. They treated votes against the investment at a proposed increase of zero as protest responses and excluded them from the estimation. Our study differs in both question and data use. Yao and Cohen estimate how much residents are willing to pay for cleaner public transport. We ask whether opposition depends on how the same investment is financed. We therefore compare each respondent's votes on the tax and fare proposals and focus on the zero-increase votes that they excluded. The Online Appendix reports sample characteristics and the distribution of proposed payment increases (Section~A.2) and reproduces the English questionnaire (Section~B).
 
 \subsection{Materials and procedure}
 
@@ -12,17 +12,16 @@ Participants voted twice on the same investment. One proposal specified a monthl
 
 \begin{center}
 \begin{minipage}{\linewidth}
+\input{figures/referendum_design}
 \captionof{figure}{Design of the referendum experiment}
 \label{fig:referendum-design}
-\medskip
-\input{figures/referendum_design}
 \notes{(a) marks the comparison of first votes between participants and (b) the comparison of the two votes of the same participant.}
 \end{minipage}
 \end{center}
 
 \subsection{Measures}
 
-We coded each vote against the investment as 1 and each vote in favour as 0. Figure~A1 from the Appendix reproduces the original questions. For each vote, we created indicators identifying the financing mechanism (tax or fare) and the position in the voting sequence (first or second).
+We coded each vote against the investment as 1 and each vote in favour as 0. Figure~A1 in the Online Appendix reproduces the original questions. For each vote, we created indicators identifying the financing mechanism (tax or fare) and the position in the voting sequence (first or second).
 
 Before the referendum, participants reported how many trips they made by public transport in an average week. A return journey counted as two trips. We classified participants into three groups: rare users (those who described their use as rare), occasional users (one to four trips per week) and frequent users (five or more trips per week). The latter group combined three original response categories (5--8, 9--12 and more than 12 trips).
 

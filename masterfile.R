@@ -22,4 +22,7 @@ source("R/01_data.R", print.eval = TRUE)
 source("R/02_descriptives.R", print.eval = TRUE)
 source("R/03_analysis.R", print.eval = TRUE)
 
+# Record the R and package versions used for this run
+writeLines(capture.output(sessionInfo()), "session_info.txt")
+
 message("Masterfile finished.")

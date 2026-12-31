@@ -61,8 +61,7 @@ df_table_a1 <- df %>%
             social        = social)
 
 
-
-# ---- 2.3 Mean, SD and Welch t-test for each characteristic ----
+# ---- 2.2 Mean and SD for each characteristic ----
 table_a1 <- df_table_a1 %>%
   pivot_longer(cols = -c(zero_arm, tax_first), names_to = "variable", values_to = "value") %>%
   group_by(zero_arm, variable) %>%
@@ -70,10 +69,9 @@ table_a1 <- df_table_a1 %>%
             sd_fare_first   = sd(value[tax_first == 0]),
             mean_tax_first  = mean(value[tax_first == 1]),
             sd_tax_first    = sd(value[tax_first == 1]),
-            p_value         = t.test(value[tax_first == 1], value[tax_first == 0])$p.value,
             .groups = "drop")
 
-# ---- 2.4 Rename the characteristics ----
+# ---- 2.3 Rename the characteristics ----
 labels_a1 <- c(age_18_34     = "Age 18--34",
                age_35_44     = "Age 35--44",
                age_45_54     = "Age 45--54",
@@ -93,11 +91,10 @@ table_a1 <- table_a1 %>%
          label = labels_a1[variable]) %>%
   arrange(order)
 
-# ---- 2.5 Format: "mean (SD) & mean (SD) & p" ----
+# ---- 2.4 Format: "mean (SD) & mean (SD)" ----
 table_a1 <- table_a1 %>%
-  mutate(cell = sprintf("%.2f (%.2f) & %.2f (%.2f) & %s",
-                        mean_fare_first, sd_fare_first, mean_tax_first, sd_tax_first,
-                        sub("^0", "", sprintf("%.3f", p_value))))
+  mutate(cell = sprintf("%.2f (%.2f) & %.2f (%.2f)",
+                        mean_fare_first, sd_fare_first, mean_tax_first, sd_tax_first))
 
 # One row per characteristic, zero amounts on the left and positive amounts on the right
 rows_a1 <- table_a1 %>%
@@ -111,17 +108,17 @@ n_a1 <- df_table_a1 %>% count(zero_arm, tax_first)
 print(n_a1)
 row_n_a1 <- paste0("Respondents & ",
                    format_n(n_a1$n[n_a1$zero_arm  & n_a1$tax_first == 0]), " & ",
-                   format_n(n_a1$n[n_a1$zero_arm  & n_a1$tax_first == 1]), " & & ",
+                   format_n(n_a1$n[n_a1$zero_arm  & n_a1$tax_first == 1]), " & ",
                    format_n(n_a1$n[!n_a1$zero_arm & n_a1$tax_first == 0]), " & ",
-                   format_n(n_a1$n[!n_a1$zero_arm & n_a1$tax_first == 1]), " &\\\\")
+                   format_n(n_a1$n[!n_a1$zero_arm & n_a1$tax_first == 1]), "\\\\")
 
-# ---- 2.6 Write the LaTeX table ----
+# ---- 2.5 Write the LaTeX table ----
 writeLines(c(
-  "\\begin{tabular}{@{}lrrrrrr@{}}",
+  "\\begin{tabular}{@{}lrrrr@{}}",
   "\\toprule",
-  "& \\multicolumn{3}{c}{Both increases zero} & \\multicolumn{3}{c}{Both increases positive}\\\\",
-  "\\cmidrule(lr){2-4}\\cmidrule(l){5-7}",
-  "Characteristic & Fare first & Tax first & $p$ & Fare first & Tax first & $p$\\\\",
+  "& \\multicolumn{2}{c}{Both increases zero} & \\multicolumn{2}{c}{Both increases positive}\\\\",
+  "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
+  "Characteristic & Fare first & Tax first & Fare first & Tax first\\\\",
   "\\midrule",
   rows_a1$row[1:10],     # shares
   "\\midrule",
@@ -142,15 +139,14 @@ df_table_a2 <- df %>%
   filter(!is.na(use), fare_rank == tax_rank) %>%
   select(id, rank = fare_rank, use)
 
-
-# ---- 3.3 Count respondents ----
+# ---- 3.2 Count respondents ----
 table_a2 <- df_table_a2 %>%
   count(rank, use) %>%
   pivot_wider(names_from = use, values_from = n) %>%
   rename(rare = Rare, occasional = `1-4 trips`, frequent = `5+ trips`) %>%
   mutate(total = rare + occasional + frequent)
 
-# ---- 3.4 Add the amounts in euro ----
+# ---- 3.3 Add the amounts in euro ----
 # Germany (country 11) received the standard euro amounts
 amounts_euro <- df %>%
   filter(country == 11, fare_rank == tax_rank) %>%
@@ -161,7 +157,7 @@ stopifnot(nrow(amounts_euro) == 6)
 table_a2 <- table_a2 %>% left_join(amounts_euro, by = "rank")
 print(table_a2)
 
-# ---- 3.5 Format and write the LaTeX table ----
+# ---- 3.4 Format and write the LaTeX table ----
 rows_a2 <- table_a2 %>%
   mutate(label = ifelse(rank == 0, "Zero", rank),
          row = paste0(label, " & ", sprintf("%.2f", fare_bid), " & ", tax_bid, " & ",

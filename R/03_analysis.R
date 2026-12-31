@@ -228,7 +228,7 @@ table_1 <- bind_rows(`1` = results_1, `2` = results_2, `3` = results_3, `4` = re
 table_1 <- table_1 %>%
   mutate(stars     = case_when(p_value < .001 ~ "$^{***}$", p_value < .01 ~ "$^{**}$", p_value < .05 ~ "$^{*}$", TRUE ~ ""),
          estimate_text = paste0(sub("-", "$-$", sprintf("%.3f", estimate)), stars),
-         se_text       = sprintf("(%.3f)", se),
+         se_text       = sprintf("[%.3f]", se),
          label = recode(term,
                         "tax"         = "Tax proposal",
                         "second"      = "Second ballot",
